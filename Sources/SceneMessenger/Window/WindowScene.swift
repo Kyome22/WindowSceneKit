@@ -8,25 +8,27 @@
 
 import SwiftUI
 
-public struct WindowScene<Payload: Sendable>: Scene {
+public struct WindowScene: Scene {
     @Binding private var isPresented: Bool
-    private var key: WindowSceneKey<Payload>
-    private var window: (Payload?) -> NSWindow
+    private var itemID: AnyHashable?
+    private var window: () -> NSWindow?
 
-    public init(
-        isPresented: Binding<Bool>,
-        key: WindowSceneKey<Payload>,
-        window: @escaping (_ payload: Payload?) -> NSWindow
-    ) {
+    public init(isPresented: Binding<Bool>, window: @escaping () -> NSWindow) {
         _isPresented = isPresented
-        self.key = key
+        itemID = nil
         self.window = window
+    }
+
+    public init<Item: Identifiable & Sendable>(item: Binding<Item?>, window: @escaping (Item) -> NSWindow) {
+        _isPresented = Binding(presenceOf: item)
+        itemID = item.wrappedValue.map { AnyHashable($0.id) }
+        self.window = { item.wrappedValue.map(window) }
     }
 
     public var body: some Scene {
         ModifiedContent(
             content: _EmptyScene(),
-            modifier: WindowSceneModifier(isPresented: $isPresented, key: key, window: window)
+            modifier: WindowSceneModifier(isPresented: $isPresented, itemID: itemID, window: window)
         )
     }
 }

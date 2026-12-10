@@ -16,9 +16,9 @@ import SwiftUI
         self.closeAction = closeAction
     }
 
-    func open(windows instance: @autoclosure @escaping () -> [NSWindow]) {
+    func open(windows makeWindows: () -> [NSWindow]) {
         guard windows.isEmpty else { return }
-        windows = instance()
+        windows = makeWindows()
         windows.forEach { window in
             window.isReleasedWhenClosed = false
             window.delegate = self
@@ -29,6 +29,13 @@ import SwiftUI
 
     func close() {
         windows.forEach { $0.close() }
+    }
+
+    func reopen(windows makeWindows: () -> [NSWindow]) {
+        let presentedWindows = windows
+        windows = []
+        presentedWindows.forEach { $0.close() }
+        open(windows: makeWindows)
     }
 
     func windowWillClose(_ notification: Notification) {

@@ -16,17 +16,24 @@ import SwiftUI
         self.closeAction = closeAction
     }
 
-    func open(window instance: @autoclosure @escaping () -> NSWindow) {
-        guard window == nil else { return }
-        window = instance()
-        window?.isReleasedWhenClosed = false
-        window?.delegate = self
-        window?.center()
-        window?.orderFrontRegardless()
+    func open(window makeWindow: () -> NSWindow?) {
+        guard window == nil, let newWindow = makeWindow() else { return }
+        window = newWindow
+        newWindow.isReleasedWhenClosed = false
+        newWindow.delegate = self
+        newWindow.center()
+        newWindow.orderFrontRegardless()
     }
 
     func close() {
         window?.close()
+    }
+
+    func reopen(window makeWindow: () -> NSWindow?) {
+        let presentedWindow = window
+        window = nil
+        presentedWindow?.close()
+        open(window: makeWindow)
     }
 
     func windowWillClose(_ notification: Notification) {

@@ -8,28 +8,31 @@
 
 import SwiftUI
 
-@MainActor struct WindowSceneModifier<Payload: Sendable>: @preconcurrency _SceneModifier {
+@MainActor struct WindowSceneModifier: @preconcurrency _SceneModifier {
     @State private var sceneRepresentable: WindowSceneRepresentable
     @Binding private var isPresented: Bool
-    private var key: WindowSceneKey<Payload>
-    private var window: (Payload?) -> NSWindow
+    private var itemID: AnyHashable?
+    private var window: () -> NSWindow?
 
-    init(isPresented: Binding<Bool>, key: WindowSceneKey<Payload>, window: @escaping (Payload?) -> NSWindow) {
+    init(isPresented: Binding<Bool>, itemID: AnyHashable?, window: @escaping () -> NSWindow?) {
         sceneRepresentable = .init(closeAction: { isPresented.wrappedValue = false })
         _isPresented = isPresented
-        self.key = key
+        self.itemID = itemID
         self.window = window
     }
 
     func body(content: SceneContent) -> some Scene {
-        content.onChange(of: isPresented, initial: true) { _, newValue in
-            if newValue {
-                let payload = WindowStateStore.payloads[key.id] as? Payload
-                sceneRepresentable.open(window: window(payload))
-            } else {
-                sceneRepresentable.close()
-                WindowStateStore.payloads.removeValue(forKey: key.id)
+        content
+            .onChange(of: isPresented, initial: true) { _, newValue in
+                if newValue {
+                    sceneRepresentable.open(window: window)
+                } else {
+                    sceneRepresentable.close()
+                }
             }
-        }
+            .onChange(of: itemID) { oldValue, newValue in
+                guard isPresented, oldValue != nil, newValue != nil else { return }
+                sceneRepresentable.reopen(window: window)
+            }
     }
 }
