@@ -1,5 +1,5 @@
 import SwiftUI
-import WindowSceneKit
+import SceneMessenger
 
 struct ContentView: View {
     var name: String?

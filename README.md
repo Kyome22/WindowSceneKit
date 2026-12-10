@@ -1,4 +1,4 @@
-# WindowSceneKit
+# SceneMessenger
 
 Providing NSWindow via SwiftUI Scene.
 

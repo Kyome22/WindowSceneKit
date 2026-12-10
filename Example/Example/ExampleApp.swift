@@ -1,5 +1,5 @@
+import SceneMessenger
 import SwiftUI
-import WindowSceneKit
 
 struct CustomPayload: Sendable {
     let name: String

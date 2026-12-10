@@ -1,6 +1,6 @@
 /*
  Publisher+Extension.swift
- WindowSceneKit
+ SceneMessenger
 
  Created by Takuto Nakamura on 2026/06/28.
  

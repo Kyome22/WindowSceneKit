@@ -1,6 +1,6 @@
 /*
  WindowAction.swift
- WindowSceneKit
+ SceneMessenger
 
  Created by Takuto Nakamura on 2024/12/10.
  

@@ -1,6 +1,6 @@
 /*
  MultiWindowSceneRepresentable.swift
- WindowSceneKit
+ SceneMessenger
 
  Created by Takuto Nakamura on 2026/07/09.
  

@@ -7,12 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1CD5D7CD2D2CF0410088B889 /* WindowSceneKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1CD5D7CC2D2CF0410088B889 /* WindowSceneKit */; };
+		1CD5D7CD2D2CF0410088B889 /* SceneMessenger in Frameworks */ = {isa = PBXBuildFile; productRef = 1CD5D7CC2D2CF0410088B889 /* SceneMessenger */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		1CD5D7AE2D2CEDFF0088B889 /* Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		1CD5D7C02D2CEE8B0088B889 /* WindowSceneKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = WindowSceneKit; path = ..; sourceTree = "<group>"; };
+		1CD5D7C02D2CEE8B0088B889 /* SceneMessenger */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = SceneMessenger; path = ..; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -28,7 +28,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1CD5D7CD2D2CF0410088B889 /* WindowSceneKit in Frameworks */,
+				1CD5D7CD2D2CF0410088B889 /* SceneMessenger in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -38,7 +38,7 @@
 		1CD5D7A52D2CEDFF0088B889 = {
 			isa = PBXGroup;
 			children = (
-				1CD5D7C02D2CEE8B0088B889 /* WindowSceneKit */,
+				1CD5D7C02D2CEE8B0088B889 /* SceneMessenger */,
 				1CD5D7B02D2CEDFF0088B889 /* Example */,
 				1CD5D7CB2D2CF0410088B889 /* Frameworks */,
 				1CD5D7AF2D2CEDFF0088B889 /* Products */,
@@ -80,7 +80,7 @@
 			);
 			name = Example;
 			packageProductDependencies = (
-				1CD5D7CC2D2CF0410088B889 /* WindowSceneKit */,
+				1CD5D7CC2D2CF0410088B889 /* SceneMessenger */,
 			);
 			productName = Example;
 			productReference = 1CD5D7AE2D2CEDFF0088B889 /* Example.app */;
@@ -335,9 +335,9 @@
 /* End XCConfigurationList section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		1CD5D7CC2D2CF0410088B889 /* WindowSceneKit */ = {
+		1CD5D7CC2D2CF0410088B889 /* SceneMessenger */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = WindowSceneKit;
+			productName = SceneMessenger;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
