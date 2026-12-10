@@ -21,7 +21,9 @@ final class CustomWindow: NSWindow {
             context.allowsImplicitAnimation = true
             animator().alphaValue = 1.0
         } completionHandler: {
-            self.makeKey()
+            MainActor.assumeIsolated {
+                self.makeKey()
+            }
         }
     }
 
@@ -31,7 +33,9 @@ final class CustomWindow: NSWindow {
             context.allowsImplicitAnimation = true
             animator().alphaValue = .zero
         } completionHandler: {
-            super.close()
+            MainActor.assumeIsolated {
+                super.close()
+            }
         }
     }
 }
