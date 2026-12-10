@@ -19,7 +19,7 @@ extension NotificationCenter {
         post(name: .didRequestSceneAction, object: nil, userInfo: [Self.sceneRequestKey: sceneRequest])
     }
 
-    func sceneRequests(for keyID: String) -> AsyncCompactMapSequence<NotificationCenter.Notifications, SceneRequest> {
+    func sceneRequests(for keyID: String) -> some AsyncSequence<SceneRequest, Never> {
         notifications(named: .didRequestSceneAction).compactMap { notification in
             guard let sceneRequest = notification.userInfo?[Self.sceneRequestKey] as? SceneRequest,
                   sceneRequest.keyID == keyID else {

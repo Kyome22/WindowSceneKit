@@ -6,10 +6,9 @@ This package was formerly named WindowSceneKit.
 
 ## Requirements
 
-- Development with Xcode 26.2+
-  - `AlertScene(_:item:actions:message:)` and the Example app require Xcode 27+.
+- Development with Xcode 27.0+
 - Written in Swift 6.2
-- Compatible with macOS 14.0+ (`AlertScene` requires macOS 15.0+)
+- Compatible with macOS 15.0+
 
 ## Usage
 
@@ -155,6 +154,7 @@ struct SampleApp: App {
 
 ## Migration from WindowSceneKit
 
+- Raise the deployment target to macOS 15.0 or later. WindowSceneKit supported macOS 14.0.
 - Replace the package URL and `import WindowSceneKit` with `SceneMessenger`.
 - Replace `WindowSceneKey<Void>` with `SceneKey`, and `WindowSceneKey<Payload>` with `SceneItemKey<Item>`.
 - Replace `@WindowState` with `@SceneState`.
