@@ -3,19 +3,19 @@
 import PackageDescription
 
 let package = Package(
-    name: "WindowSceneKit",
+    name: "SceneMessenger",
     platforms: [
-        .macOS(.v14),
+        .macOS(.v15),
     ],
     products: [
         .library(
-            name: "WindowSceneKit",
-            targets: ["WindowSceneKit"]
+            name: "SceneMessenger",
+            targets: ["SceneMessenger"]
         ),
     ],
     targets: [
         .target(
-            name: "WindowSceneKit",
+            name: "SceneMessenger",
             swiftSettings: [
                 .enableUpcomingFeature("ExistentialAny"),
             ]

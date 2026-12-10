@@ -1,38 +1,98 @@
+import SceneMessenger
 import SwiftUI
-import WindowSceneKit
 
-struct CustomPayload: Sendable {
+struct Person: Identifiable, Sendable {
+    let name: String
+
+    var id: String { name }
+}
+
+struct Greeting: Sendable {
     let name: String
 }
 
-extension WindowSceneKey where Payload == CustomPayload {
-    static var custom: Self { .init("CustomWindow") }
+extension SceneKey {
+    static var plainWindow: Self { .init("PlainWindow") }
+    static var notice: Self { .init("NoticeAlert") }
+}
+
+extension SceneItemKey where Item == Person {
+    static var person: Self { .init("PersonWindow") }
+}
+
+extension SceneItemKey where Item == Greeting {
+    static var greeting: Self { .init("GreetingAlert") }
 }
 
 @main
 struct ExampleApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    @WindowState(.custom) var isPresented = false
+    @SceneState(.plainWindow) var isPlainWindowPresented = false
+    @SceneState(.person) var person: Person?
+    @SceneState(.notice) var isNoticePresented = false
+    @SceneState(.greeting) var greeting: Greeting?
     @State var name: String = ""
 
     var body: some Scene {
         WindowGroup {
-            VStack {
-                Toggle("Open Window", isOn: $isPresented)
-                TextField("Name", text: $name)
-                Button("Open Window with payload") {
-                    WindowSceneMessenger.request(.open, for: .custom, payload: CustomPayload(name: name))
+            Form {
+                Section("Item") {
+                    TextField("Name", text: $name)
+                }
+                Section("Window") {
+                    Toggle("Plain window", isOn: $isPlainWindowPresented)
+                    LabeledContent("Window with item") {
+                        HStack {
+                            Button("Open") {
+                                SceneMessenger.open(.person, item: Person(name: name))
+                            }
+                            Button("Close") {
+                                SceneMessenger.close(.person)
+                            }
+                        }
+                    }
+                }
+                Section("Alert") {
+                    LabeledContent("Plain alert") {
+                        Button("Present") {
+                            SceneMessenger.open(.notice)
+                        }
+                    }
+                    LabeledContent("Alert with item") {
+                        Button("Present") {
+                            SceneMessenger.open(.greeting, item: Greeting(name: name))
+                        }
+                    }
                 }
             }
+            .formStyle(.grouped)
+            .frame(width: 400)
             .fixedSize()
-            .padding()
         }
         .windowResizability(.contentSize)
 
-        WindowScene(isPresented: $isPresented, key: .custom) { payload in
+        WindowScene(isPresented: $isPlainWindowPresented) {
             CustomWindow {
-                ContentView(name: payload?.name)
+                ContentView(name: nil)
             }
+        }
+
+        WindowScene(item: $person) { person in
+            CustomWindow {
+                ContentView(name: person.name)
+            }
+        }
+
+        AlertScene("Notice", isPresented: $isNoticePresented) {
+            Button("OK") {}
+        } message: {
+            Text("This alert has no item.")
+        }
+
+        AlertScene("Greeting", item: $greeting) { _ in
+            Button("OK") {}
+        } message: { greeting in
+            Text("Hello, \(greeting.name)!")
         }
     }
 }
