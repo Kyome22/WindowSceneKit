@@ -23,10 +23,10 @@ import Observation
                 }
             }
         }
-        if #available(macOS 26.0, *) {
-            task = Task.immediate(operation: observation)
+        task = if #available(macOS 26.0, *) {
+            Task.immediate(operation: observation)
         } else {
-            task = Task(operation: observation)
+            Task(operation: observation)
         }
     }
 

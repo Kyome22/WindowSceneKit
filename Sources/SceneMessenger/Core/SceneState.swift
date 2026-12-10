@@ -36,10 +36,13 @@ import SwiftUI
         store = .init(keyID: key.id, value: wrappedValue) { sceneRequest in
             switch sceneRequest.sceneAction {
             case .open:
-                guard let item = sceneRequest.item as? Item else { return nil }
-                return .some(item)
+                if let item = sceneRequest.item as? Item {
+                    .some(item)
+                } else {
+                    .none
+                }
             case .close:
-                return .some(nil)
+                .some(nil)
             }
         }
     }
